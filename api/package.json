@@ -1,0 +1,20 @@
+{
+  "name": "crs-loans-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Campus Resource Booking Service API, Variant 0 (lab equipment loans). Asjad Saleh FA23-BCS-020",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
