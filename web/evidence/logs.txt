@@ -1,0 +1,17 @@
+# Q4.2 Structured logging with correlation ID (pino). Asjad Saleh, FA23-BCS-020
+# Server started with: npm start 2>&1 | tee server.log   (Next.js app on :3000, API on :4000)
+
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-020" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-020
+{"status":"ok","uptime":4,"timestamp":"2026-12-24T11:02:15.014Z","dependencies":{"api":"up"}}
+
+$ curl -s -o /dev/null -H "x-correlation-id: exam-FA23-BCS-020-resources" "http://localhost:3000/resources?q=arduino"
+
+$ grep '"correlationId":"exam-FA23-BCS-020"' server.log
+{"level":30,"time":1798110134991,"service":"crs-web","correlationId":"exam-FA23-BCS-020","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":1798110135014,"service":"crs-web","correlationId":"exam-FA23-BCS-020","api":"up","latencyMs":12,"msg":"health check"}
+
+$ grep '"correlationId":"exam-FA23-BCS-020-resources"' server.log
+{"level":30,"time":1798110135026,"service":"crs-web","correlationId":"exam-FA23-BCS-020-resources","method":"GET","path":"/resources","msg":"request received"}
+{"level":30,"time":1798110135052,"service":"crs-web","correlationId":"exam-FA23-BCS-020-resources","method":"GET","path":"/api/v1/resources?page=1&limit=6&q=arduino","status":200,"ms":14,"msg":"api call"}
